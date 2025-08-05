@@ -1,0 +1,149 @@
+/* Night Sky Background */
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, #000010 0%, #000000 100%);
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+  color: white;
+}
+
+/* Stars */
+#backgroundStars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.bg-star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  box-shadow: 0 0 4px white;
+  animation: twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(1.5); }
+}
+
+/* Clickable Love Stars */
+#sky {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  z-index: 2;
+}
+.star {
+  width: 10px;
+  height: 10px;
+  background: pink;
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 8px pink;
+  cursor: pointer;
+  animation: twinkle 2s infinite ease-in-out;
+  transition: transform 0.3s, background 0.3s;
+}
+.star.clicked {
+  background: gold;
+  transform: scale(1.5);
+  box-shadow: 0 0 15px gold;
+  pointer-events: none;
+}
+
+/* Moon */
+#moon {
+  position: absolute;
+  top: 40px;
+  right: 60px;
+  width: 80px;
+  z-index: 1;
+  filter: drop-shadow(0 0 15px #fff9);
+  animation: glow 4s infinite ease-in-out;
+}
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 10px #fff9); }
+  50% { filter: drop-shadow(0 0 30px #ffff); }
+}
+
+/* Message Box */
+#messageBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  background: rgba(255,255,255,0.95);
+  color: #333;
+  padding: 20px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+  opacity: 0;
+  z-index: 100;
+  transition: all 0.4s ease;
+}
+#messageBox.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+#messageBox button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: none;
+  background: #333;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.hidden {
+  display: none;
+}
+
+/* Shooting Stars */
+#shootingStars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(white, transparent);
+  transform: rotate(-45deg);
+  animation: shoot 1s linear forwards;
+}
+@keyframes shoot {
+  0% { top: -10%; left: 90%; opacity: 1; }
+  100% { top: 100%; left: -10%; opacity: 0; }
+}
+
+/* Heart Particles */
+.heart {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: red;
+  transform: rotate(45deg);
+  animation: floatHeart 1.5s linear forwards;
+  z-index: 999;
+}
+.heart::before, .heart::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: red;
+  border-radius: 50%;
+}
+.heart::before { top: -6px; left: 0; }
+.heart::after { left: -6px; top: 0; }
+@keyframes floatHeart {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+}
